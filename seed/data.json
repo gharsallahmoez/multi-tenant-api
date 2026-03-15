@@ -1,0 +1,35 @@
+{
+  "tenants": [
+    { "id": "tenant-1" },
+    { "id": "tenant-2" }
+  ],
+  "users": [
+    {
+      "id": "user-1",
+      "email": "admin@tenant1.com",
+      "password": "password",
+      "tenant_id": "tenant-1",
+      "role": "admin"
+    },
+    {
+      "id": "user-2",
+      "email": "viewer@tenant1.com",
+      "password": "password",
+      "tenant_id": "tenant-1",
+      "role": "viewer"
+    },
+    {
+      "id": "user-3",
+      "email": "admin@tenant2.com",
+      "password": "password",
+      "tenant_id": "tenant-2",
+      "role": "admin"
+    }
+  ],
+  "projects": [
+    { "id": "proj-1", "name": "Project 1", "tenant_id": "tenant-1" },
+    { "id": "proj-2", "name": "Project 2",  "tenant_id": "tenant-1" },
+    { "id": "proj-3", "name": "Project 3", "tenant_id": "tenant-2" },
+    { "id": "proj-4", "name": "Project 4", "tenant_id": "tenant-2" }
+  ]
+}

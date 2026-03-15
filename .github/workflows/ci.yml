@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+          cache: true
+
+      - name: Initialize and Tidy
+        run: |
+          make init
+          make tidy
+
+      - name: Install Tools
+        run: |
+          make tool-lint
+          echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
+
+      - name: Run Linter
+        run: make lint
+
+      - name: Run Vulnerability Check
+        run: make govulncheck
+
+      - name: Run Unit Tests
+        run: make test
+
+      - name: Run Tests with Race Detector
+        run: make test-race
+
+      - name: Run Integration (E2E) Tests
+        run: make test-e2e
+
+      - name: Build Binary
+        run: make build

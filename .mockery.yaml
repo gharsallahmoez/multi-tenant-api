@@ -1,0 +1,10 @@
+packages:
+  github.com/gharsallahmoez/multi-tenant-api/internal/domain:
+    config:
+      dir: "internal/mocks"
+      pkgname: "mocks"
+      filename: "{{.InterfaceName}}.go"
+    interfaces:
+      UserRepository: {}
+      ProjectRepository: {}
+      TokenService: {}
